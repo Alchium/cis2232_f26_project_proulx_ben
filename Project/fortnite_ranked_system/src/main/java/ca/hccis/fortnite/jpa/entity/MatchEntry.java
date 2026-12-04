@@ -18,6 +18,7 @@ public class MatchEntry {
     private Integer matchId;
 
     @NotNull(message = "Player Name is required")
+    @NotBlank(message = "Player Name is required")
     @Column(name = "playerName", nullable = false, length = 100)
     private String playerName;
 
@@ -48,18 +49,19 @@ public class MatchEntry {
     @Column(name = "placement")
     private Integer placement;
 
-    @NotNull(message = "Win is required")
+    @NotBlank(message = "Win is required")
+    @NotNull(message = "Win must be true or false")
     @Column(name = "win")
     private Boolean win;
 
     @Size(max = 20)
-    @NotNull
+    @NotNull(message = "Date is required")
     @Column(name = "matchDate", nullable = false, length = 20)
     @Pattern(regexp = "\\d{4}-\\d{2}-\\d{2}", message = "Date must be yyyy-mm-dd")
     private String matchDate;
 
     @Size(max = 20)
-    @NotNull
+    @NotNull(message = "Time is required")
     @Column(name = "matchTime", nullable = false, length = 20)
     @Pattern(regexp = "\\d{2}:\\d{2}:\\d{2}", message = "Time must be HH:MM:SS")
     private String matchTime;

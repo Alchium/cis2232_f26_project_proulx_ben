@@ -20,7 +20,7 @@ import java.util.List;
  * @since 20251110
  */
 @RestController
-@RequestMapping("/api/SquashMatchService/v1/squashMatches")
+@RequestMapping("/api/MatchEntryService/v1/matchEntries")
 public class MatchEntryService {
 
     private final FortniteMatchRepository repo;
