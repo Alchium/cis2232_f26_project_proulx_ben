@@ -17,7 +17,7 @@ public class Controller {
             + "D) Delete\n"
             + "X) eXit";
     final static Scanner input = new Scanner(System.in);
-    private static final String URL_STRING = "http://localhost:8081/api/MatchEntryService/v1/matchEntries";
+    private static final String URL_STRING = "http://localhost:8080/api/MatchEntryService/v1/matchEntries";
 
     public static void main(String[] args) {
         boolean endProgram = false;
@@ -109,9 +109,9 @@ public class Controller {
             for (int currentIndex = 0; currentIndex < jsonArray.length(); currentIndex++) {
                 //System.out.println(jsonArray.getJSONObject(currentIndex).toString());
                 MatchEntry current = gson.fromJson(jsonArray.getJSONObject(currentIndex).toString(), MatchEntry.class);
-                matchesMap .put(current.getId(),current);
+                matchesMap .put(current.getMatchId(),current);
                 if (condensed) {
-                    System.out.println(current.getId() + " " + current.getPlayer1Name() + " " + current.getPlayer2Name() + " on " + current.getCreatedDateTime());
+                    System.out.println(current.getMatchId() + " " + current.getPlayerName() + " on " + current.getMatchDate() + " at " + current.getMatchTime());
                 } else {
                     System.out.println(current.toString());
                 }

@@ -28,7 +28,7 @@ public class MatchEntry {
         eliminations = CisUtility.getInputInt("Enter match eliminations: ");
         placement = CisUtility.getInputInt("Enter match placement: ");
 
-        win = CisUtility.getInputInt("Did the user win? (true/false): ");
+        win = CisUtility.getInputBoolean("Did the user win? (true/false): ");
         matchDate = CisUtility.getInputString("Enter match date: (YYYY-MM-DD) ");
         matchTime = CisUtility.getInputString("Enter match time: (HH:MM:SS) ");
     }
