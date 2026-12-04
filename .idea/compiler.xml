@@ -7,6 +7,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="fortnite_matches" />
+        <module name="test_client_which_calls_rest (1)" />
         <module name="test_client_which_calls_rest" />
         <module name="cis2232_a1_proulx_ben" />
       </profile>

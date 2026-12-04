@@ -19,8 +19,8 @@
     <groupId>ca.hccis.squash</groupId>
     <artifactId>fortnite_matches</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>squash_skills_w26</name>
-    <description>Squash Skills Application</description>
+    <name>fortnite_ranking_tracker</name>
+    <description>Fortnite Ranking Tracker Application</description>
     <packaging>jar</packaging>
 
     <!-- =================================================================== -->
