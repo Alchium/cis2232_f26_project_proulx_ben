@@ -49,7 +49,6 @@ public class MatchEntry {
     @Column(name = "placement")
     private Integer placement;
 
-    @NotBlank(message = "Win is required")
     @NotNull(message = "Win must be true or false")
     @Column(name = "win")
     private Boolean win;
