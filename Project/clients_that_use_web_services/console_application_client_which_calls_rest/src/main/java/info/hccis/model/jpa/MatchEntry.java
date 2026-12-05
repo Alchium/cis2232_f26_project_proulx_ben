@@ -12,7 +12,7 @@ public class MatchEntry {
     private Integer matchId;
     private String playerName;
     private String currentRank;
-    private double rankProgress;
+    private Double rankProgress;
     private Integer eliminations;
     private Integer placement;
     private boolean win;
@@ -23,12 +23,12 @@ public class MatchEntry {
 
         playerName = CisUtility.getInputString("Enter player name: ");
         currentRank = CisUtility.getInputString("Enter current rank: ");
-        rankProgress =  CisUtility.getInputDouble("Enter rank progress: ");
+        rankProgress = CisUtility.getInputDouble("Enter rank progress: ");
 
         eliminations = CisUtility.getInputInt("Enter match eliminations: ");
         placement = CisUtility.getInputInt("Enter match placement: ");
 
-        win = CisUtility.getInputBoolean("Did the user win? (true/false): ");
+        win = CisUtility.getInputBoolean("Did the user win?: ");
         matchDate = CisUtility.getInputString("Enter match date: (YYYY-MM-DD) ");
         matchTime = CisUtility.getInputString("Enter match time: (HH:MM:SS) ");
     }
@@ -57,11 +57,11 @@ public class MatchEntry {
         this.currentRank = currentRank;
     }
 
-    public double getRankProgress() {
+    public Double getRankProgress() {
         return rankProgress;
     }
 
-    public void setRankProgress(double rankProgress) {
+    public void setRankProgress(Double rankProgress) {
         this.rankProgress = rankProgress;
     }
 

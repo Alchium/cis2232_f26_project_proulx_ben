@@ -99,9 +99,17 @@ public class UtilityRest {
             String input = temp;
 
             //Write the bytes of json to the output stream for the connection.
+            System.out.println("flag 1");
+
             OutputStream os = conn.getOutputStream();
+            System.out.println("flag 1");
+
             os.write(input.getBytes());
+            System.out.println("flag 1");
+
             os.flush();
+            System.out.println("flag 1");
+
 
             if (conn.getResponseCode() != HttpURLConnection.HTTP_CREATED
                     && conn.getResponseCode() != HttpURLConnection.HTTP_OK) {

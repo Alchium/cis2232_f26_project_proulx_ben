@@ -3,6 +3,7 @@ package ca.hccis.fortnite.rest;
 import ca.hccis.fortnite.bo.MatchEntryBO;
 import ca.hccis.fortnite.jpa.entity.MatchEntry;
 import ca.hccis.fortnite.repositories.FortniteMatchRepository;
+import com.google.gson.Gson;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 //import jakarta.ws.rs.core.Response;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Service class for accessing using REST.
@@ -47,6 +49,13 @@ public class MatchEntryService {
     @GetMapping("/{id}")
     public ResponseEntity<MatchEntry> getById(@PathVariable Integer id) {
 
+        Optional<MatchEntry> theMatch = repo.findById(id);
+        Gson gson = new Gson();
+        String matchJson = gson.toJson(theMatch.get());
+        System.out.println();
+        System.out.println(matchJson);
+        System.out.println();
+
         return repo.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.noContent().build());
@@ -66,6 +75,10 @@ public class MatchEntryService {
     @PostMapping
     public ResponseEntity<MatchEntry> create(
             @RequestBody MatchEntry obj) {
+
+        if(obj.getMatchId() != null && obj.getMatchId().equals(0)){
+            obj.setMatchId(null);
+        }
 
         MatchEntry saved = repo.save(obj);
 
