@@ -1,8 +1,11 @@
 /*
 package ca.hccis.fortnite.graphql;
 
-import ca.hccis.fortnite.jpa.entity.MatchEntry;
-import ca.hccis.fortnite.repositories.SkillsAssessmentSquashTechnicalRepository;
+import ca.hccis.squash.graphql.SkillsAssessmentSquashTechnicalInput;
+import ca.hccis.squash.jpa.entity.SkillsAssessmentSquashTechnical;
+import ca.hccis.squash.repositories.SkillsAssessmentSquashTechnicalRepository;
+import ca.hccis.squash.bo.SkillsAssessmentSquashTechnicalBO;
+import ca.hccis.squash.util.CisUtility;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
@@ -22,39 +25,40 @@ public class SkillsAssessmentSquashTechnicalGraphQLController {
     }
 
     @QueryMapping
-    public List<MatchEntry> assessments() {
-        List<MatchEntry> all = new ArrayList<>();
+    public List<SkillsAssessmentSquashTechnical> assessments() {
+        List<SkillsAssessmentSquashTechnical> all = new ArrayList<>();
         repo.findAll().forEach(all::add);
         return all;
     }
 
     @QueryMapping
-    public MatchEntry assessmentById(@Argument Integer id) {
-        Optional<MatchEntry> opt = repo.findById(id);
+    public SkillsAssessmentSquashTechnical assessmentById(@Argument Integer id) {
+        Optional<SkillsAssessmentSquashTechnical> opt = repo.findById(id);
         return opt.orElse(null);
     }
 
     @QueryMapping
-    public List<MatchEntry> findByAthlete(@Argument String name) {
+    public List<SkillsAssessmentSquashTechnical> findByAthlete(@Argument String name) {
         return repo.findByAthleteNameContaining(name);
     }
 
     @QueryMapping
-    public List<MatchEntry> findByAssessor(@Argument String name) {
+    public List<SkillsAssessmentSquashTechnical> findByAssessor(@Argument String name) {
         return repo.findByAssessorNameContaining(name);
     }
 
     @MutationMapping
-    public MatchEntry createAssessment(@Argument SkillsAssessmentSquashTechnicalInput input) {
-        MatchEntry entity = input.toEntity();
+    public SkillsAssessmentSquashTechnical createAssessment(@Argument SkillsAssessmentSquashTechnicalInput input) {
+        SkillsAssessmentSquashTechnical entity = input.toEntity();
         SkillsAssessmentSquashTechnicalBO.calculateTechnicalScore(entity);
+        entity.setCreatedDateTime(CisUtility.getCurrentDate("yyyy-MM-dd hh:mm:ss"));
         return repo.save(entity);
     }
 
     @MutationMapping
-    public MatchEntry updateAssessment(@Argument Integer id, @Argument SkillsAssessmentSquashTechnicalInput input) {
-        MatchEntry entity = input.toEntity();
-        entity.setMatchId(id);
+    public SkillsAssessmentSquashTechnical updateAssessment(@Argument Integer id, @Argument SkillsAssessmentSquashTechnicalInput input) {
+        SkillsAssessmentSquashTechnical entity = input.toEntity();
+        entity.setId(id);
         SkillsAssessmentSquashTechnicalBO.calculateTechnicalScore(entity);
         return repo.save(entity);
     }
