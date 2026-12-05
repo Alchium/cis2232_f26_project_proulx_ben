@@ -4,6 +4,9 @@ import ca.hccis.fortnite.bo.MatchEntryBO;
 import ca.hccis.fortnite.jpa.entity.MatchEntry;
 import ca.hccis.fortnite.repositories.FortniteMatchRepository;
 import com.google.gson.Gson;
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.info.Info;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +25,8 @@ import java.util.Optional;
  * @since 20251110
  */
 @RestController
+@OpenAPIDefinition(info =
+@Info(title = "Squash Match Service", version = "1", description = "Services to work with squash match data"))
 @RequestMapping("/api/MatchEntryService/v1/matchEntries")
 public class MatchEntryService {
 
@@ -32,6 +37,7 @@ public class MatchEntryService {
         this.repo = repo;
     }
 
+    @Operation(summary = "Service to get all the squash matches")
     @GetMapping
     public ResponseEntity<List<MatchEntry>> getAll() {
 
