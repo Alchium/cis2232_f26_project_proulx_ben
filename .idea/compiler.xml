@@ -9,7 +9,9 @@
         <module name="fortnite_matches" />
         <module name="test_client_which_calls_rest (1)" />
         <module name="test_client_which_calls_rest" />
+        <module name="cis2232_a3_proulx_ben" />
         <module name="cis2232_a1_proulx_ben" />
+        <module name="cis2232_files_summerside" />
       </profile>
     </annotationProcessing>
   </component>

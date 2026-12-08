@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/cis2232_f26_project_proulx_ben.iml" filepath="$PROJECT_DIR$/.idea/cis2232_f26_project_proulx_ben.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Project/fortnite_ranked_system/fortnite_matches.iml" filepath="$PROJECT_DIR$/Project/fortnite_ranked_system/fortnite_matches.iml" />
     </modules>
   </component>
 </project>
