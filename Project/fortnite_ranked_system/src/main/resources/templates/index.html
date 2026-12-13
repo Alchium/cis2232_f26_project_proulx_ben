@@ -1,73 +1,223 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
-<head th:insert="~{fragments/head :: headerFragment}">
-    <title id="pageTitle">Squash Skills Tracker</title>
-    <!--        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>-->
+<head th:replace="~{fragments/head :: head}">
+    <title id="pageTitle">Fortnite Ranked System</title>
 </head>
 <body>
+<style>
+    /* Rank ladder (icons) - lives here so only this HTML file changes */
+    .rank-board {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        margin: 16px 0 8px;
+    }
+    .rank-card {
+        /* five per row on wide screens, never narrower than 230px */
+        flex: 0 0 max(230px, calc((100% - 64px) / 5));
+        max-width: 100%;
+        background: #fff;
+        border-radius: 10px;
+        padding: 14px 10px 12px;
+        text-align: center;
+    }
+    .rank-card h4 {
+        font-size: 1.05rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--main-color-dark);
+        margin: 0 0 10px;
+    }
+    .rank-tiers { display: flex; justify-content: center; gap: 10px; }
+    .rank-tier { display: flex; flex-direction: column; align-items: center; }
+    .rank-tier img { width: 64px; height: 64px; object-fit: contain; }
+    .rank-numeral { font-weight: 700; margin-top: 4px; color: #000; }
+</style>
 <nav th:replace="~{fragments/navHeader :: navbar}"></nav>
 
-<!--        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>-->
-<div style="width:600px; height:350px;">
-    <canvas id="assessmentChart"></canvas>
+<div class="container my-4">
+
+    <section class="welcome-hero">
+        <h1 class="welcome-title">Welcome to the Fortnite Ranked System</h1>
+        <p class="welcome-subtitle">
+            Log your matches, track your rank progress, and see how you stack up over time.
+        </p>
+        <div class="welcome-actions">
+            <a th:href="@{/matchentry/add}" class="accent accent-background btn btn-success">
+                <i class="fas fa-plus"></i> Log a Match
+            </a>
+            <a th:href="@{/matchentry}" class="accent accent-background btn btn-success">
+                <i class="fas fa-list"></i> View Matches
+            </a>
+        </div>
+    </section>
+
+    <div class="columns welcome-columns">
+        <div class="column is-one-third">
+            <div class="welcome-card">
+                <i class="fas fa-gamepad"></i>
+                <h3>Match History</h3>
+                <p>Browse, search and sort every match you've recorded, or edit them all in one list.</p>
+                <a th:href="@{/matchentry}">Go to matches</a>
+            </div>
+        </div>
+        <div class="column is-one-third">
+            <div class="welcome-card">
+                <i class="fas fa-chart-bar"></i>
+                <h3>Player Reports</h3>
+                <p>See every match for a single player, with eliminations, placement and rank.</p>
+                <a th:href="@{/report/player/matches}">View player report</a>
+            </div>
+        </div>
+        <div class="column is-one-third">
+            <div class="welcome-card">
+                <i class="fas fa-trophy"></i>
+                <h3>Overall Stats</h3>
+                <p>Compare players across a date range: wins, averages, rank change and a progress chart.</p>
+                <a th:href="@{/report/player/overall}">View overall stats</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="rank-ladder">
+        <p><strong>The rank ladder</strong></p>
+        <div class="rank-board">
+            <div class="rank-card">
+                <h4>Bronze</h4>
+                <div class="rank-tiers">
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/bronze-1.webp}" alt="Bronze I">
+                        <div class="rank-numeral">I</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/bronze-2.webp}" alt="Bronze II">
+                        <div class="rank-numeral">II</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/bronze-3.webp}" alt="Bronze III">
+                        <div class="rank-numeral">III</div>
+                    </div>
+                </div>
+            </div>
+            <div class="rank-card">
+                <h4>Silver</h4>
+                <div class="rank-tiers">
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/silver-1.webp}" alt="Silver I">
+                        <div class="rank-numeral">I</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/silver-2.webp}" alt="Silver II">
+                        <div class="rank-numeral">II</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/silver-3.webp}" alt="Silver III">
+                        <div class="rank-numeral">III</div>
+                    </div>
+                </div>
+            </div>
+            <div class="rank-card">
+                <h4>Gold</h4>
+                <div class="rank-tiers">
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/gold-1.webp}" alt="Gold I">
+                        <div class="rank-numeral">I</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/gold-2.webp}" alt="Gold II">
+                        <div class="rank-numeral">II</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/gold-3.webp}" alt="Gold III">
+                        <div class="rank-numeral">III</div>
+                    </div>
+                </div>
+            </div>
+            <div class="rank-card">
+                <h4>Platinum</h4>
+                <div class="rank-tiers">
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/platinum-1.webp}" alt="Platinum I">
+                        <div class="rank-numeral">I</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/platinum-2.webp}" alt="Platinum II">
+                        <div class="rank-numeral">II</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/platinum-3.webp}" alt="Platinum III">
+                        <div class="rank-numeral">III</div>
+                    </div>
+                </div>
+            </div>
+            <div class="rank-card">
+                <h4>Diamond</h4>
+                <div class="rank-tiers">
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/diamond-1.webp}" alt="Diamond I">
+                        <div class="rank-numeral">I</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/diamond-2.webp}" alt="Diamond II">
+                        <div class="rank-numeral">II</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/diamond-3.webp}" alt="Diamond III">
+                        <div class="rank-numeral">III</div>
+                    </div>
+                </div>
+            </div>
+            <div class="rank-card">
+                <h4>Elite</h4>
+                <div class="rank-tiers">
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/elite-1.webp}" alt="Elite I">
+                        <div class="rank-numeral">I</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/elite-2.webp}" alt="Elite II">
+                        <div class="rank-numeral">II</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/elite-3.webp}" alt="Elite III">
+                        <div class="rank-numeral">III</div>
+                    </div>
+                </div>
+            </div>
+            <div class="rank-card">
+                <h4>Champion</h4>
+                <div class="rank-tiers">
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/champion-1.webp}" alt="Champion I">
+                        <div class="rank-numeral">I</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/champion-2.webp}" alt="Champion II">
+                        <div class="rank-numeral">II</div>
+                    </div>
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/champion-3.webp}" alt="Champion III">
+                        <div class="rank-numeral">III</div>
+                    </div>
+                </div>
+            </div>
+            <div class="rank-card">
+                <h4>Unreal</h4>
+                <div class="rank-tiers">
+                    <div class="rank-tier">
+                        <img th:src="@{/images/ranks/unreal.webp}" alt="Unreal">
+                        <div class="rank-numeral">Top rank</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="rank-note">Bronze through Champion each have three tiers (I, II, III). Unreal sits above them all.</p>
+    </section>
+
 </div>
 
-<script th:inline="javascript">
-    const assessmentData = [[${assessments}]]; //Note possible syntax warning issue but functions correctly.
-    console.log('Assessment Data:', assessmentData);
-
-    const athleteNames = assessmentData.map(item => item.athleteName);
-
-    //const forehandDrives = [1,2,3];
-    const forehandDrives = assessmentData.map(item => item.forehandDrives);
-    const technicalScores = assessmentData.map(item => item.technicalScore);
-
-    const ctx = document.getElementById('assessmentChart');
-
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: athleteNames,
-            datasets: [{
-                label: 'FH Drives',
-                data: forehandDrives,
-                borderWidth: 1,
-                // --- ADD TRENDLINE CONFIG HERE ---
-                trendlineLinear: {
-                    style: 'rgba(255, 99, 132, .8)',
-                    lineStyle: 'solid', // "solid", "dashed"
-                    width: 3
-                }
-            },
-                {
-                    label: 'Technical Score',
-                    data: technicalScores,
-                    borderWidth: 1,
-                    // --- ADD TRENDLINE CONFIG HERE ---
-                    trendlineLinear: {
-                        style: 'rgba(255, 99, 132, .8)',
-                        lineStyle: 'solid', // "solid", "dashed"
-                        width: 3
-                    }
-                }
-
-
-            ]
-        },
-        options: {
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
-            }
-        }
-    })
-    ;
-</script>
-
-
 <footer th:replace="~{fragments/footer :: footer}"></footer>
-
-
 </body>
 </html>
