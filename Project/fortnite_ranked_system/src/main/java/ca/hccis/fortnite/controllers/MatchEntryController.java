@@ -190,5 +190,29 @@ public class MatchEntryController {
         return "matchentry/list";
     }
 
+    /**
+     * Confirmation page shown before a match is deleted. The Delete button on
+     * that page calls /matchentry/delete/{id}.
+     *
+     * @param id    ID of the match to be deleted
+     * @param model
+     * @since 20261213
+     */
+    @RequestMapping("/delete/confirm/{id}")
+    public String confirmDelete(@PathVariable int id, Model model) {
+
+        Optional<MatchEntry> matchEntry = _smr.findById(id);
+        if (matchEntry.isPresent()) {
+            model.addAttribute("matchEntry", matchEntry.get());
+            return "matchentry/delete";
+        }
+
+        //Match not found, go back to the list with a message
+        model.addAttribute("messageError", "Could not find that match to delete");
+        Iterable<MatchEntry> matchEntries = _smr.findAll();
+        model.addAttribute("matchEntries", matchEntries);
+        model.addAttribute("matchEntry", new MatchEntry());
+        return "matchentry/list";
+    }
 
 }

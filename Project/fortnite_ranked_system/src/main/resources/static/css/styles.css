@@ -1,39 +1,41 @@
 html{
     overflow: auto !important;
     min-width:246px;
-
 }
 
 :root {
-    /*Variable for team color*/
-    /*light ac3e37 main 770711 dark 470000*/
     --main-color-light: #dfc2ff ;
     --main-color-primary: #7b00ff ;
     --main-color-dark: #5500b0;
     --main-color-text: #ffffff;
     --main-color-bright:#dbdbdb;
-
+    --panel-grey: #ccc;
 }
 
-/*input:not(.hidden){
-    display:inline-block;
-    float:right
-}*/
 .cd{
     color:#F00!important;
-/*    font-weight:bold;*/
-/*    margin-bottom:-48px*/
-}
-label{
-    margin-right:8px
 }
 
-/*Make body height 100% so that footer stays at the bottom and position relative to the footer*/
 body {
     position: relative;
-    height: 100%;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background: var(--main-color-light);
+}
+
+.container {
+    flex: 1 0 auto;
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+.ftr {
+    margin-top: auto;
+    padding: 20px;
+    background: var(--main-color-dark);
+    color: var(--main-color-text);
+    width: 100%;
 }
 
 th,tr,td{
@@ -43,17 +45,10 @@ td{
     padding:0!important
 }
 tr th{
-    line-height:1;
-    padding-bottom:8px
+    line-height:1
 }
 tr:nth-child(even){
     background-color: #FFF
-}
-.a{
-    padding:0 32px 0 0
-}
-h2{
-    /*    margin-bottom:-10px!important*/
 }
 table{
     padding:0!important;
@@ -63,97 +58,23 @@ table{
 .logo{
     height: 40px
 }
-.no-link {
-    color: inherit
-}
-
-.no-link:hover {
-    text-decoration: none;
-    color: inherit
-}
-
-.table-title {
-    display: flex;
-    justify-content: space-between
-}
-
-/*TODO:merge this with centered instead.*/
-.table-container {
-    margin: 0 auto
-}
-
-.field-id {
-    width: 20px;
-    display: none
-}
-
-.flex-sp-btw {
-    display: flex;
-    /*TODO: find way to tell NetBeans to ignore this.*/
-    justify-content: space-evenly;
-}
-
-.nav-flex {
-    display: flex;
-    justify-content: space-between
-}
-
-.links > a {
-    margin-right: 24px
-}
 
 .nav {
     margin-bottom: 50px;
     background: var(--main-color-dark)
 }
 
-.ftr {
-    margin-top: 50px;
-    padding: 20px;
-    background: var(--main-color-dark);
-    color: var(--main-color-text);
-    bottom: 0;
-    /*    position:absolute;*/
-    width:100%
-}
-
 .vert-align {
     display: flex;
     align-items: center
 }
-.centered{
-    margin: 0 auto
-}
 
-/*drop down link*/
-.ddl{
-    margin:0 8px 0 8px;
-    font-size:28px
-}
-
-/*.centered is a lie.*/
-.centered2{
-    text-align:center
-}
-
-/*reason why this ain't up there is because i want him to see it
-TODO: change to html instead of using root.*/
-/*:root{
-    background-color:var(--main-color-light);
-}*/
-
-/*blue on blisque is ugly.*/
 .navbar-link:not(.is-arrowless)::after{
     border-color:var(--main-color-primary) !important;
 }
 
-/*better constrast, otherwise you can't see anything on a bad monitor.'*/
-.navbar-link,.navbar-link:focus,.navbar-bgn{
+.navbar-link,.navbar-link:focus{
     color: var(--main-color-text) !important
-}
-
-.title{
-    color: var(--main-color-bright) !important
 }
 
 .accent{
@@ -171,105 +92,54 @@ TODO: change to html instead of using root.*/
     color: green !important
 }
 
-
-/*better constrast, otherwise you can't see anything on a bad monitor.'*/
 body,p,strong,th{
     color: #000 !important
 }
 
-
-/*overriding the hover*/
-.navbar-link:hover{
-    /*    background-color: #fff !important*/
-    /*    background-color: var(--main-color-primary) !important;*/
-    color: var(--main-color-dark)!important;
-}
-
+.navbar-link:hover,
 .navbar-link:active{
-    /*    background-color: #fff !important*/
-    /*    background-color: var(--main-color-primary) !important;*/
     color: var(--main-color-dark)!important;
 }
 
-.navbar-item:hover{
-    /*    background-color: var(--main-color-primary) !important;*/
-}
-
-/*overriding the hover*/
 .navbar-item:visited{
     color: var(--main-color-text) !important;
-    /*    background-color: var(--main-color-primary);*/
 }
 
-
-/*fixes weird issue with the index button.*/
-.navbar-bgn{
-    padding:1rem 1rem
-}
-
-.navbar-bgn:focus{
-    /*    background-color:var(--main-color-light);*/
-}
-
-.navbar-bgn:hover{
-    /*    background-color:var(--main-color-light);*/
-}
-
-/*this gives me a headache*/
 @media (max-width:1023px){
-    .navbar-bgn{
-        padding:1rem .75rem !important
-    }
-
-    /*instead of the hamburger button taking up all the space, just force it to
-    live with the object on the left.*/
     .navbar-brand{
         right:0;
         position:absolute;
         z-index:1
     }
 
-    /*not perfect, but definitively better than before where the text would just
-    appear below it...*/
     #navbarBasicExample{
         width:100%;
         position:absolute
     }
 
-    /*align arrows with hamburger button.*/
     .navbar-link:not(.is-arrowless)::after{
         margin-right: 3.15px
     }
-    /*window size compatibility*/
-    .ddl{
-        display:inline-block;
-        margin-top:16px !important
-    }
+
     .nav{
         margin-bottom:16px !important
     }
     .navbar-menu.is-active{
         padding:0
     }
-    .navbar-index{
-        padding-bottom:0.86rem;
-        padding-top:0.86rem;
-        margin-right:52px
-    }
 }
-/*white background box.*/
-.wbb, .ddl{
+
+.wbb{
     padding:0px 8px 0px 8px !important;
-    background-color:#ccc !important;
-    border:8px #ccc solid !important;
+    background-color:var(--panel-grey) !important;
+    border:8px var(--panel-grey) solid !important;
     border-radius:12px !important;
     white-space:nowrap !important
 }
-/*prevent text from disappearing*/
+
 @media screen and (min-width: 1024px){
     .navbar-dropdown .navbar-item{
         white-space:unset!important;
-        /*        background-color: var(--main-color-primary) !important;*/
     }
 
     .navbar-dropdown a.navbar-item{
@@ -281,56 +151,234 @@ body,p,strong,th{
     }
 }
 
-.container{
-    background: var(--main-color-light);
+/* ---------- Match list table ---------- */
 
+#theData,
+.edit-table {
+    display: table !important;
+    width: 100% !important;
 }
-.container button {
-    margin-top: 30px;
-}
-/*
-Arrange invoice list tittle and add button
-#invoiceLitsTittle {
-    width: 80%;
-    margin: auto;
-    display: flex;
-    justify-content: space-around;
-}*/
+#theData { margin-bottom: 0; }
+#theData th,
+#theData td { white-space: nowrap; }
 
-/*Adjust invoiceAdd fields witdh*/
-.field:not(:last-child) {
-    margin: 0 6rem 0.75rem 6rem;
+#theData_wrapper .col-sm-12 {
+    overflow-x: auto;
 }
-/*
-#btnInvoiceAdd {
-    margin-left: 6rem;
-}*/
 
-/*Table styles */
-.tableStyles {
-    padding: 0;
-    background: #ccc;
-    display: inline-block;
-    border: 8px #ccc solid;
-    border-collapse: collapse;
+#theData_wrapper ul.pagination {
+    justify-content: flex-end;
+}
+
+h2.title {
+    color: var(--main-color-dark) !important;
+}
+#theData td .accent {
+    color: var(--main-color-primary) !important;
+}
+#theData td .btn-group a:last-child .accent {
+    color: #c0392b !important;
+}
+
+.container a.btn-success {
+    margin-top: 24px;
+}
+
+/* ---------- Grey panels ---------- */
+.welcome-card,
+.rank-ladder,
+.chart-panel,
+.shop-section,
+.team-card,
+.form-panel,
+.confirm-panel,
+.list-panel {
+    background: var(--panel-grey);
     border-radius: 12px;
+}
+
+/* ---------- Welcome page ---------- */
+.welcome-hero { text-align: center; padding: 30px 20px 24px; }
+.welcome-title { font-size: 2.2rem; font-weight: 700; color: var(--main-color-dark); margin-bottom: 10px; }
+.welcome-subtitle { font-size: 1.15rem; max-width: 640px; margin: 0 auto 24px; }
+.welcome-actions a { margin: 0 6px; }
+
+.welcome-columns { margin-bottom: 16px; }
+.welcome-columns .column { display: flex; }
+.welcome-card {
+    flex: 1;
+    padding: 24px;
+    text-align: center;
+}
+.welcome-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--main-color-dark); margin-bottom: 8px; }
+.welcome-card a { color: var(--main-color-dark); font-weight: 600; }
+.welcome-card a:hover { text-decoration: underline; }
+
+.rank-ladder { padding: 20px; text-align: center; }
+.rank-note { font-size: 0.9rem; margin-top: 8px; }
+
+/* ---------- Shared table spacing (list + list edit) ---------- */
+#theData th, #theData td,
+.edit-table th, .edit-table td {
+    padding: 4px 12px !important;
+    vertical-align: middle;
+}
+#theData th, .edit-table th { padding: 8px 12px !important; }
+
+#theData td .btn-group { display: flex; justify-content: center; gap: 4px; flex-wrap: nowrap; }
+#theData td .btn-group a { margin: 0; padding: 2px 8px; float: none; }
+
+/* ---------- List edit ---------- */
+.container .table-responsive { overflow-x: auto; }
+.edit-table { min-width: 900px; table-layout: fixed; }
+.edit-table input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px 8px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #fff;
+}
+.edit-table th:nth-child(1) { width: 6%; }
+.edit-table th:nth-child(2) { width: 14%; }
+.edit-table th:nth-child(3) { width: 12%; }
+.edit-table th:nth-child(4) { width: 11%; }
+.edit-table th:nth-child(5) { width: 11%; }
+.edit-table th:nth-child(6) { width: 11%; }
+.edit-table th:nth-child(7) { width: 8%; }
+.edit-table th:nth-child(8) { width: 14%; }
+.edit-table th:nth-child(9) { width: 13%; }
+#submitButton, #resetButton { padding: 6px 20px; margin: 0 8px 14px 0; border-radius: 4px; }
+
+/* ---------- Reports ---------- */
+.report-block { text-align: center; margin-bottom: 28px; overflow-x: auto; }
+.report-block td, .report-block th { padding: 3px 10px !important; }
+
+.chart-panel {
+    padding: 20px;
+    width: 640px;
+    max-width: 100%;
+    margin: 0 auto 28px;
+    box-sizing: border-box;
+}
+.chart-inner { position: relative; height: 300px; }
+
+/* ---------- Shop ---------- */
+.shop-section { padding: 20px 24px 24px; margin-bottom: 28px; }
+
+/* ---------- About ---------- */
+.team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: 24px; }
+.team-card {
+    padding: 28px 24px;
+    width: 240px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.team-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25); }
+.team-avatar {
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    background: var(--main-color-dark);
+    color: #fff;
+    font-size: 1.9rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+}
+.team-name { font-size: 1.5rem; font-weight: 700; color: var(--main-color-dark); margin-bottom: 8px; }
+.team-role { display: inline-block; padding: 4px 14px; border-radius: 20px; background: #fff; color: #000; font-weight: 600; font-size: 0.9rem; }
+
+/* ---------- Forms: add/edit match + report search ---------- */
+.form-panel,
+.confirm-panel {
+    max-width: 560px;
+    margin: 24px auto 0;
+    padding: 28px 32px;
+    text-align: left;
+}
+.form-panel-narrow { max-width: 460px; margin-bottom: 28px; }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    column-gap: 16px;
+    row-gap: 4px;
+    align-items: center;
+    margin-bottom: 14px;
+}
+.form-row label { margin: 0; font-weight: 700; color: #000; }
+.form-row input[type="text"],
+.form-row input[type="date"],
+.form-row select {
+    width: 100%;
+    height: 38px;
+    padding: 6px 10px;
+    box-sizing: border-box;
+    border: 1px solid #999;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 1rem;
+}
+.form-row input:focus,
+.form-row select:focus {
+    outline: none;
+    border-color: var(--main-color-primary);
+    box-shadow: 0 0 0 2px rgba(123, 0, 255, 0.25);
+}
+.field-error { grid-column: 2; margin: 0; font-size: 0.9rem; font-weight: 600; }
+
+.form-actions,
+.confirm-actions { display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
+
+@media (max-width: 520px) {
+    .form-row { grid-template-columns: 1fr; }
+    .field-error { grid-column: 1; }
+}
+
+.report-message { font-weight: 700; margin-bottom: 20px; }
+
+/* ---------- Delete confirmation ---------- */
+.confirm-warning { text-align: center; font-weight: 700; color: #c0392b !important; margin-bottom: 18px; }
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+.detail-row:nth-child(odd) { background: #fff; }
+.detail-label { font-weight: 700; color: #000; }
+.detail-value { text-align: right; color: #000; }
+.confirm-actions { margin-top: 24px; }
+
+/* ---------- Reports index ---------- */
+.report-points {
+    list-style: disc;
+    text-align: left;
+    max-width: 280px;
+    margin: 12px auto 4px;
+    padding-left: 20px;
+}
+
+/* ---------- Grey box around the match lists ---------- */
+.list-panel {
+    padding: 20px 24px;
+}
+.list-panel .table-responsive { border: 0; margin-bottom: 0; }
+
+/* ---------- Header title ---------- */
+.logo_box .brand-title {
+    margin-left: 16px;
+    color: #fff !important;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
     white-space: nowrap;
 }
-
-.tableStyles tr:nth-child(odd) {
-    background-color: #fff;
+.logo_box .brand-title:hover {
+    color: var(--main-color-light) !important;
 }
 
-.tableStyles th, td {
-    padding-right: 45px;
-}
-
-.tableStyles th:first-child,
-.tableStyles td:first-child {
-    padding-left: 10px;
-}
-
-.tableStyles th:last-child,
-.tableStyles td:last-child {
-    padding-right: 10px;
+@media (max-width: 480px) {
+    .logo_box .brand-title { font-size: 1.05rem; margin-left: 10px; }
 }

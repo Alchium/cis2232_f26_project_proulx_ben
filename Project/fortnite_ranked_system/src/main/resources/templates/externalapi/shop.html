@@ -44,7 +44,7 @@
     }
 
     .section-heading {
-        margin-top: 2rem;
+        margin-top: 0;
         color: #222 !important;
         border-bottom: 3px solid rgba(0, 0, 0, 0.25);
         padding-bottom: 0.4rem;
@@ -58,7 +58,6 @@
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 1.5rem;
-        grid-auto-flow: dense;
     }
     .shop-card .card-content .title {
         margin-bottom: 0.2rem !important;
@@ -78,7 +77,6 @@
     }
     @media (max-width: 600px) {
         .shop-grid { grid-template-columns: 1fr; }
-        .shop-cell.wide { grid-column: span 1; }
     }
 </style>
 <nav th:replace="~{fragments/navHeader :: navbar}"></nav>
@@ -87,7 +85,7 @@
 
     <p th:if="${error}" th:text="${error}" class="notification is-danger"></p>
 
-    <div th:each="section : ${sections}">
+    <div class="shop-section" th:each="section : ${sections}">
         <h3 class="title is-4 section-heading">
             <span th:text="${section.key}">Section</span>
             <span class="tag is-dark is-rounded" th:text="${#lists.size(section.value)}">0</span>

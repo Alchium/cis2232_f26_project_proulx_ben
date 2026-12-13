@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}">
+    <title id="pageTitle">Delete Match</title>
+</head>
+<body>
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+<div class="container has-text-centered">
+
+    <h2 class="title is-2">Delete Match?</h2>
+
+    <div class="confirm-panel">
+        <p class="confirm-warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            You are about to permanently delete this match. This cannot be undone.
+        </p>
+
+        <div class="detail-list">
+            <div class="detail-row">
+                <span class="detail-label">ID</span>
+                <span class="detail-value" th:text="${matchEntry.matchId}">1</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Player Name</span>
+                <span class="detail-value" th:text="${matchEntry.playerName}">Player1</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Current Rank</span>
+                <span class="detail-value" th:text="${matchEntry.currentRank}">Gold II</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Rank Progress</span>
+                <span class="detail-value" th:text="${matchEntry.rankProgress}">45.5</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Eliminations</span>
+                <span class="detail-value" th:text="${matchEntry.eliminations}">6</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Placement</span>
+                <span class="detail-value" th:text="${matchEntry.placement}">1</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Win</span>
+                <span class="detail-value" th:text="${matchEntry.win} ? 'Yes' : 'No'">Yes</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Match Date</span>
+                <span class="detail-value" th:text="${matchEntry.matchDate}">2026-12-13</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Match Time</span>
+                <span class="detail-value" th:text="${matchEntry.matchTime}">15:10:56</span>
+            </div>
+        </div>
+
+        <div class="confirm-actions">
+            <a th:href="@{/matchentry}" class="btn btn-default">Cancel</a>
+            <a th:href="@{/matchentry/delete/{id}(id=${matchEntry.matchId})}" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Delete Match
+            </a>
+        </div>
+    </div>
+
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

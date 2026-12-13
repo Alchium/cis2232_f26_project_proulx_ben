@@ -1,44 +1,56 @@
 <!DOCTYPE html>
-
-<!--Thanks to Ferhad, Francisco, and Carter from grad 2022 for the styling on this page.-->
-
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="fragments/head :: head">
-        <title id="pageTitle" th:text="${session.title}">Reports</title>
-    </head>
-    <body>
-        <style scoped="scoped">th,tr,td{
-                text-align:left!important
-            }
-            td{
-                padding:0!important
-            }
-            tr th{
-                line-height:1;
-                padding-bottom:8px
-            }
-            tr:nth-child(even){
-                background-color: #FFF
-            }
-            .a{
-                padding:0 32px 0 0
-            }</style>
-        <!--^This is illegal. However, th:replace doesn't allow custom styling. This CSS is needed.^-->
-        <nav th:replace="fragments/navHeader :: navbar"></nav>
-        <div class="container has-text-centered">
-            <h2 class="title is-2" style="margin-bottom:-10px!important">Reports</h2>
-            <br></br>
-            <table class="wbb centered" style="padding:0!important;display:inline-block!important">
-                <tr>
-                    <td><a th:href="@{/report/player/matches}" th:text="#{label.report.player.report}" >Placeholder report 1</a></td>
-                    <td></td>
-                </tr><!-- comment -->
-                <tr>
-                    <td><a th:href="@{/report/player/overall}" th:text="#{label.report.overall}" >Placeholder report 2</a></td>
-                    <td></td>
-                </tr><!-- comment -->
-            </table>
+<head th:replace="~{fragments/head :: head}">
+    <title id="pageTitle" th:text="${session.title}">Reports</title>
+</head>
+<body>
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+
+<div class="container my-4">
+
+    <section class="welcome-hero">
+        <h1 class="welcome-title">Reports</h1>
+        <p class="welcome-subtitle">
+            Pick a report to dig into your match data, from a single player's history to
+            overall stats across a date range.
+        </p>
+    </section>
+
+    <div class="columns is-centered welcome-columns">
+        <div class="column is-5">
+            <div class="welcome-card">
+                <i class="fas fa-list-alt"></i>
+                <h3 th:text="#{label.report.player.report}">Player Match Report</h3>
+                <p>Look up a player by name and see every match they have logged.</p>
+                <ul class="report-points">
+                    <li>Rank and rank progress for each match</li>
+                    <li>Eliminations and placement</li>
+                    <li>Date and time of every game</li>
+                </ul>
+                <a th:href="@{/report/player/matches}" class="accent accent-background btn btn-success">
+                    Open report
+                </a>
+            </div>
         </div>
-        <footer th:replace="fragments/footer :: footer"></footer>
-    </body>
+        <div class="column is-5">
+            <div class="welcome-card">
+                <i class="fas fa-chart-line"></i>
+                <h3 th:text="#{label.report.overall}">Player Overall Report</h3>
+                <p>Choose a player and a date range for a summary of how they are doing.</p>
+                <ul class="report-points">
+                    <li>Wins, win rate and elimination and placement averages</li>
+                    <li>Rank change over the period</li>
+                    <li>A rank progress chart</li>
+                </ul>
+                <a th:href="@{/report/player/overall}" class="accent accent-background btn btn-success">
+                    Open report
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
 </html>

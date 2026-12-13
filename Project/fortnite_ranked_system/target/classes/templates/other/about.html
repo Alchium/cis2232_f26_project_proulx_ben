@@ -1,34 +1,31 @@
-<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="fragments/head :: head">
-        <title id="pageTitle" th:text="#{application.name}">App name</title>
-    </head>
-    <body>
-    <nav th:replace="fragments/navHeader :: navbar"></nav>
-    <div class="container has-text-centered">
-        <h2 class="title is-2" th:text="#{about}"></h2>
-        <table class="wbb centered">
-            <tr class="centered2">
-                <th>Member Name</th>
-                <th>&nbsp;&nbsp;</th>
-                <th>Role</th>
-            </tr>
-            <tr>
-                <td>Nicholas Brown</td>
-                <td>&nbsp;&nbsp;</td>
-                <td>Business Client</td>
-            </tr>
-            <tr>
-                <td>Ben Proulx</td>
-                <td>&nbsp;&nbsp;</td>
-                <td>Lead Developer</td>
-            </tr>
-            <tr>
-                <td>Kody Verhulp</td>
-                <td>&nbsp;&nbsp;</td>
-                <td>Quality Control</td>
-            </tr>
-        </table>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}">
+    <title id="pageTitle" th:text="#{application.name}">App name</title>
+</head>
+<body>
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+<div class="container has-text-centered">
+    <h2 class="title is-2" th:text="#{about}"></h2>
+
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="team-avatar">NB</div>
+            <h3 class="team-name">Nicholas Brown</h3>
+            <span class="team-role">Business Client</span>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">BP</div>
+            <h3 class="team-name">Ben Proulx</h3>
+            <span class="team-role">Lead Developer</span>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">KV</div>
+            <h3 class="team-name">Kody Verhulp</h3>
+            <span class="team-role">Quality Control</span>
+        </div>
     </div>
-    </body>
-    <footer th:replace="fragments/footer :: footer"></footer>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
 </html>
