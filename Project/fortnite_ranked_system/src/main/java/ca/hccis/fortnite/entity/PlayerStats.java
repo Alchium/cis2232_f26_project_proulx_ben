@@ -10,7 +10,7 @@ import java.util.Scanner;
  * Note: totalPlacement and previousRankProgress are supporting fields needed
  * for the Average Placement and Rank Change calculations in the README.
  *
- * @author Ben Proulx / Claude
+ * @author BP / Claude
  * @since 20260921
  */
 public class PlayerStats {

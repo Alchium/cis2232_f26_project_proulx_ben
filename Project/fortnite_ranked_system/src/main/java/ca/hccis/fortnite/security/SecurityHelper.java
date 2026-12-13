@@ -4,7 +4,12 @@ import org.springframework.stereotype.Component;
 import org.springframework.security.oauth2.jwt.Jwt;
 
 import java.util.Set;
-
+/**
+ * Security helper
+ *
+ * @author BP
+ * @since 20261213
+ */
 @Component("securityHelper")
 public class SecurityHelper {
 

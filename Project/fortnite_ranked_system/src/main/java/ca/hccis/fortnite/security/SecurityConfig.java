@@ -11,7 +11,12 @@ import org.springframework.security.oauth2.core.OAuth2TokenValidator;
 import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
 import org.springframework.security.oauth2.jwt.*;
 import org.springframework.security.web.SecurityFilterChain;
-
+/**
+ * Security config class
+ *
+ * @author BP
+ * @since 20261213
+ */
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity

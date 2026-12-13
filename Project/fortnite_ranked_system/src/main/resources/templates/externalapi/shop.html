@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}">
+    <title>Item Shop</title>
+</head>
+<body>
+<style>
+    .shop-card {
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        border-radius: 6px;
+        background-color: #fff;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .shop-card:hover {
+        transform: translateY(-6px) scale(1.04);
+        z-index: 10;
+        background-color: #111;
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Dark backdrop so white emote silhouettes (and other transparent icons) are visible */
+    .shop-card .card-image figure {
+        background: linear-gradient(160deg, #3b3f63, #1c1e30);
+    }
+
+    /* Explicit text colours: dark by default, white on hover */
+    .shop-card .card-content .title,
+    .shop-card .card-content p:not(.tag),
+    .shop-card .card-content strong,
+    .shop-card .card-content del {
+        color: #1a1a1a !important;
+        transition: color 0.2s ease;
+    }
+    .shop-card:hover .card-content .title,
+    .shop-card:hover .card-content p:not(.tag),
+    .shop-card:hover .card-content strong,
+    .shop-card:hover .card-content del {
+        color: #fff !important;
+    }
+    .shop-card .tag {
+        color: #fff !important;
+    }
+
+    .section-heading {
+        margin-top: 2rem;
+        color: #222 !important;
+        border-bottom: 3px solid rgba(0, 0, 0, 0.25);
+        padding-bottom: 0.4rem;
+    }
+
+    .wide-card .card-image img {
+        object-fit: contain;
+    }
+
+    .shop-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem;
+        grid-auto-flow: dense;
+    }
+    .shop-card .card-content .title {
+        margin-bottom: 0.2rem !important;
+    }
+    .shop-card .card-content p.item-type {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.6rem;
+        color: #6b6b6b !important;
+    }
+    .shop-card:hover .card-content p.item-type {
+        color: #b5b5b5 !important;
+    }
+    @media (max-width: 1023px) {
+        .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+        .shop-grid { grid-template-columns: 1fr; }
+        .shop-cell.wide { grid-column: span 1; }
+    }
+</style>
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+<div class="container">
+    <h2 class="title is-2 has-text-centered">Fortnite Item Shop</h2>
+
+    <p th:if="${error}" th:text="${error}" class="notification is-danger"></p>
+
+    <div th:each="section : ${sections}">
+        <h3 class="title is-4 section-heading">
+            <span th:text="${section.key}">Section</span>
+            <span class="tag is-dark is-rounded" th:text="${#lists.size(section.value)}">0</span>
+        </h3>
+
+        <div class="shop-grid">
+            <div class="shop-cell" th:each="item : ${section.value}"
+                 th:classappend="${item.wide} ? 'wide'">
+                <div class="card shop-card" th:classappend="${item.wide} ? 'wide-card'">
+                    <div class="card-image" th:if="${item.imageUrl != null}">
+                        <figure class="image" th:classappend="${item.wide} ? 'is-16by9' : 'is-square'">
+                            <img th:src="${item.imageUrl}" th:alt="${item.name}">
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <p class="title is-5" th:text="${item.name}">Name</p>
+                        <p class="item-type" th:if="${item.type != null}" th:text="${item.type}"></p>
+                        <p th:if="${item.description != null and !item.description.isEmpty()}"
+                           th:text="${item.description}">Description</p>
+
+                        <p th:if="${item.banner != null}" class="tag is-danger" th:text="${item.banner}"></p>
+                        <p>
+                            <del th:if="${item.regularPrice > item.price}" th:text="${item.regularPrice}"></del>
+                            <strong th:text="${item.price} + ' V-Bucks'">100 V-Bucks</strong>
+                        </p>
+                        <p class="is-size-7" th:if="${item.includes != null}"
+                           th:text="'Includes: ' + ${item.includes}"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

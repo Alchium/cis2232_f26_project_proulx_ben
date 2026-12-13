@@ -1,13 +1,16 @@
 # Compiled class file
 *.class
 
-# Log file
-*.log
-
 # Target
-target
+target/
 target/classes
 .idea/
+
+# secret file
+secret.properties
+
+# Log file
+*.log
 
 # BlueJ files
 *.ctxt

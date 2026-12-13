@@ -4,6 +4,7 @@ DROP DATABASE IF EXISTS cis2232_fortnite_ranked_system;
 CREATE DATABASE cis2232_fortnite_ranked_system;
 use cis2232_fortnite_ranked_system;
 
+DROP TABLE IF EXISTS MatchEntry;
 CREATE TABLE MatchEntry (
                               matchId           INT             NOT NULL AUTO_INCREMENT,
                               playerName        VARCHAR(100)    NOT NULL,
@@ -40,7 +41,7 @@ VALUES
 # Adding old table back in temporarily - this will be removed once
 # we get to sprint 3.
 
-
+DROP TABLE IF EXISTS SkillsAssessmentSquashTechnical;
 CREATE TABLE SkillsAssessmentSquashTechnical
 (
     id                int(5),
