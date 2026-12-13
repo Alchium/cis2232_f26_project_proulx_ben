@@ -6,7 +6,12 @@ import org.slf4j.LoggerFactory;
 
 import java.sql.*;
 import java.util.*;
-
+/**
+ * Class to hold business logic for selecting players
+ *
+ * @author BP
+ * @since 20261030
+ */
 public class MatchEntryDAO {
     private static ResultSet rs;
     private static Connection conn = null;
@@ -30,8 +35,8 @@ public class MatchEntryDAO {
     /**
      * Select all player names sorted alphabetically
      *
-     * @since 20261019
-     * @author BJM
+     * @since 20261213
+     * @author BP
      */
     public ArrayList<String> selectAllPlayers() {
         ArrayList<String> players = new ArrayList<>();
@@ -85,8 +90,8 @@ public class MatchEntryDAO {
     /**
      * Select all by name
      *
-     * @since 20261009
-     * @author BJM
+     * @since 20261213
+     * @author BP
      */
     public ArrayList<MatchEntry> selectAllByPlayerName(String name) {
         ArrayList<MatchEntry> fortniteMatches = new ArrayList<>();

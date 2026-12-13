@@ -23,7 +23,7 @@ import java.util.Optional;
 /**
  * Service class for accessing using REST.
  *
- * @author BJM
+ * @author BP
  * @since 20251110
  */
 @RestController

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 /**
  * Entity class to hold the attributes of the reports.
- * @author bjmaclean
+ * @author BP
  * @since 20261008
  */
 public class ReportInput {

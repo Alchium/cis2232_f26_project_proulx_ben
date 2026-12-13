@@ -2,7 +2,12 @@ package ca.hccis.fortnite.jpa.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
-
+/**
+ * MatchEntry jpa entity
+ *
+ * @author BP
+ * @since 20261213
+ */
 @Entity
 @Table(name = "MatchEntry")
 public class MatchEntry {

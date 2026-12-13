@@ -1,4 +1,4 @@
-package ca.hccis.fortnite.graphql;
+package ca.hccis.fortnite.exception;
 
 import graphql.GraphQLError;
 import graphql.GraphqlErrorBuilder;
@@ -7,10 +7,13 @@ import jakarta.validation.ConstraintViolationException;
 import org.springframework.graphql.execution.DataFetcherExceptionResolverAdapter;
 import org.springframework.graphql.execution.ErrorType;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.TransactionSystemException;
 
 import java.util.stream.Collectors;
-
+/**
+ *
+ * @author BP
+ * @since 20261213
+ */
 @Component
 public class GraphQLExceptionHandler extends DataFetcherExceptionResolverAdapter {
 

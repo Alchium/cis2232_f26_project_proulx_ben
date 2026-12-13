@@ -10,7 +10,7 @@ import java.util.ArrayList;
 /**
  * Class to hold business logic for retrieving player names
  *
- * @author Ben Proulx
+ * @author BP
  * @since 20261030
  */
 public class MatchEntryBO {

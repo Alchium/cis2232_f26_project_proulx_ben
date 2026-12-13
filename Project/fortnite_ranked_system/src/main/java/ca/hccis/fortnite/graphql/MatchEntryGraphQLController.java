@@ -11,7 +11,12 @@ import org.springframework.stereotype.Controller;
 
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * GraphQL Controller
+ *
+ * @author BP
+ * @since 20261213
+ */
 @Controller
 public class MatchEntryGraphQLController {
 
