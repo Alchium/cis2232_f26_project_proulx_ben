@@ -10,6 +10,8 @@ import io.swagger.v3.oas.annotations.info.Info;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
+
 
 //import jakarta.ws.rs.*;
 //import jakarta.ws.rs.core.MediaType;
@@ -37,7 +39,8 @@ public class MatchEntryService {
         this.repo = repo;
     }
 
-    @Operation(summary = "Service to get all the squash matches")
+    @Operation(summary = "Service to get all the match entries")
+    @PreAuthorize("@securityHelper.hasAllowedEmail(principal)")
     @GetMapping
     public ResponseEntity<List<MatchEntry>> getAll() {
 
