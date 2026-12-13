@@ -1,0 +1,36 @@
+type Query {
+    matches: [MatchEntry!]!
+    matchById(matchId: Int!): MatchEntry
+    matchesByPlayer(name: String!): [MatchEntry!]!
+    matchesByResult(win: Boolean!): [MatchEntry!]!
+    playerNames: [String!]!
+}
+
+type Mutation {
+    createMatch(input: MatchEntryInput!): MatchEntry!
+    updateMatch(matchId: Int!, input: MatchEntryInput!): MatchEntry
+    deleteMatch(matchId: Int!): Boolean!
+}
+
+type MatchEntry {
+    matchId: Int!
+    playerName: String!
+    currentRank: String!
+    rankProgress: Float!
+    eliminations: Int!
+    placement: Int!
+    win: Boolean!
+    matchDate: String!
+    matchTime: String!
+}
+
+input MatchEntryInput {
+    playerName: String!
+    currentRank: String!
+    rankProgress: Float!
+    eliminations: Int!
+    placement: Int!
+    win: Boolean!
+    matchDate: String
+    matchTime: String
+}
