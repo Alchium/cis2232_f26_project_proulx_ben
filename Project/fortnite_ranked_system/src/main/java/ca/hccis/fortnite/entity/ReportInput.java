@@ -21,6 +21,17 @@ public class ReportInput {
     private ArrayList<String> chartLabels = new ArrayList<>();
     private ArrayList<Double> chartScores = new ArrayList<>();
 
+    // The match behind each chart point, in the same order
+    private ArrayList<MatchEntry> chartMatches = new ArrayList<>();
+
+    public ArrayList<MatchEntry> getChartMatches() {
+        return chartMatches;
+    }
+
+    public void setChartMatches(ArrayList<MatchEntry> chartMatches) {
+        this.chartMatches = chartMatches;
+    }
+
     public String getName() {
         return name;
     }

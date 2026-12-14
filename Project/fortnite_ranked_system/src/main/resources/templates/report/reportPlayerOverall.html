@@ -66,123 +66,176 @@
         </table>
     </div>
 
-    <div class="chart-panel" style="width: 800px;"
+    <div class="report-chart-row"
          th:if="${not #strings.isEmpty(reportInput.name) and not #lists.isEmpty(reportInput.playerStatsList)}">
-        <div class="chart-inner">
-            <canvas id="reportChart" aria-label="Rank after each match" role="img"></canvas>
-        </div>
-        <script th:inline="javascript">
-            (function () {
-                const matchTimes = /*[[${reportInput.chartLabels}]]*/ [];
-                const scores = /*[[${reportInput.chartScores}]]*/ [];
-                const imagePath = /*[[@{/images/ranks/}]]*/ '/images/ranks/';
+        <div class="chart-panel">
+            <div class="chart-inner">
+                <canvas id="reportChart" aria-label="Rank after each match" role="img"></canvas>
+            </div>
+            <script th:inline="javascript">
+                (function () {
+                    const matchTimes = /*[[${reportInput.chartLabels}]]*/ [];
+                    const scores = /*[[${reportInput.chartScores}]]*/ [];
+                    const matches = /*[[${reportInput.chartMatches}]]*/ [];
+                    const imagePath = /*[[@{/images/ranks/}]]*/ '/images/ranks/';
 
-                // Same order as MatchEntry.RANKS.  Each rank covers 100 points.
-                const ranks = [];
-                ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Elite', 'Champion'].forEach(function (tier) {
-                    ['I', 'II', 'III'].forEach(function (numeral, index) {
-                        ranks.push({name: tier + ' ' + numeral, file: tier.toLowerCase() + '-' + (index + 1) + '.webp'});
-                    });
-                });
-                ranks.push({name: 'Unreal', file: 'unreal.webp'});
-
-                // A score of -1 means the rank was not recognized, so leave a gap
-                const points = scores.map(score => score < 0 ? null : score);
-                const known = points.filter(score => score !== null);
-                const lowest = known.length ? Math.floor(Math.min(...known) / 100) : 0;
-                const highest = known.length ? Math.floor(Math.max(...known) / 100) + 1 : 1;
-
-                // Grow the chart when it covers many ranks, so the icons don't overlap
-                const canvas = document.getElementById('reportChart');
-                canvas.parentElement.style.height = Math.max(300, (highest - lowest) * 36 + 90) + 'px';
-
-                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-                function formatDate(value) {
-                    const parts = value.split(' ')[0].split('-');
-                    return months[Number(parts[1]) - 1] + ' ' + Number(parts[2]) + ', ' + parts[0];
-                }
-
-                function formatTime(value) {
-                    return (value.split(' ')[1] || '').substring(0, 5);
-                }
-
-                const icons = ranks.map(function (rank) {
-                    const image = new Image();
-                    image.src = imagePath + rank.file;
-                    return image;
-                });
-
-                // Draws each rank's icon beside its name on the left axis
-                const rankIcons = {
-                    id: 'rankIcons',
-                    afterDraw: function (chart) {
-                        const axis = chart.scales.y;
-                        axis.ticks.forEach(function (tick) {
-                            const icon = icons[tick.value / 100];
-                            if (icon && icon.complete && icon.naturalWidth) {
-                                chart.ctx.drawImage(icon, axis.left, axis.getPixelForValue(tick.value) - 14, 28, 28);
-                            }
+                    // Same order as MatchEntry.RANKS.  Each rank covers 100 points.
+                    const ranks = [];
+                    ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Elite', 'Champion'].forEach(function (tier) {
+                        ['I', 'II', 'III'].forEach(function (numeral, index) {
+                            ranks.push({name: tier + ' ' + numeral, file: tier.toLowerCase() + '-' + (index + 1) + '.webp'});
                         });
-                    }
-                };
+                    });
+                    ranks.push({name: 'Unreal', file: 'unreal.webp'});
 
-                const chart = new Chart(canvas, {
-                    type: 'line',
-                    data: {
-                        // An array label is shown on separate lines
-                        labels: matchTimes.map((value, index) =>
-                            Array.of('Match ' + (index + 1), formatDate(value), formatTime(value))),
-                        datasets: Array.of({
-                            data: points,
-                            borderColor: '#5500b0',
-                            backgroundColor: '#5500b0',
-                            pointRadius: 5,
-                            pointHoverRadius: 7,
-                            clip: false
-                        })
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        layout: {padding: {top: 14, right: 14}},
-                        scales: {
-                            y: {
-                                min: lowest * 100,
-                                max: highest * 100,
-                                ticks: {
-                                    stepSize: 100,
-                                    autoSkip: false,
-                                    color: '#000',
-                                    callback: value => ranks[value / 100] ? ranks[value / 100].name : ''
-                                },
-                                // Make room for the icons
-                                afterFit: axis => { axis.width += 34; }
-                            },
-                            x: {
-                                offset: true,
-                                ticks: {color: '#000', maxRotation: 0, autoSkipPadding: 12}
-                            }
+                    // A score of -1 means the rank was not recognized, so leave a gap
+                    const points = scores.map(score => score < 0 ? null : score);
+                    const known = points.filter(score => score !== null);
+                    const lowest = known.length ? Math.floor(Math.min(...known) / 100) : 0;
+                    const highest = known.length ? Math.floor(Math.max(...known) / 100) + 1 : 1;
+
+                    // Grow the chart when it covers many ranks, so the icons don't overlap
+                    const canvas = document.getElementById('reportChart');
+                    canvas.parentElement.style.height = Math.max(300, (highest - lowest) * 36 + 90) + 'px';
+
+                    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+                    function formatDate(value) {
+                        const parts = value.split(' ')[0].split('-');
+                        return months[Number(parts[1]) - 1] + ' ' + Number(parts[2]) + ', ' + parts[0];
+                    }
+
+                    function formatTime(value) {
+                        return (value.split(' ')[1] || '').substring(0, 5);
+                    }
+
+                    const icons = ranks.map(function (rank) {
+                        const image = new Image();
+                        image.src = imagePath + rank.file;
+                        return image;
+                    });
+
+                    // Draws each rank's icon beside its name on the left axis
+                    const rankIcons = {
+                        id: 'rankIcons',
+                        afterDraw: function (chart) {
+                            const axis = chart.scales.y;
+                            axis.ticks.forEach(function (tick) {
+                                const icon = icons[tick.value / 100];
+                                if (icon && icon.complete && icon.naturalWidth) {
+                                    chart.ctx.drawImage(icon, axis.left, axis.getPixelForValue(tick.value) - 14, 28, 28);
+                                }
+                            });
+                        }
+                    };
+
+                    let selected = -1;
+
+                    function showMatch(index) {
+                        const match = matches[index];
+                        const rows = new Map();
+                        rows.set('Player', match.playerName);
+                        rows.set('Date', formatDate(match.matchDate));
+                        rows.set('Time', match.matchTime);
+                        rows.set('Rank', match.currentRank);
+                        rows.set('Progress', match.rankProgress.toFixed(1) + '%');
+                        rows.set('Placement', match.placement);
+                        rows.set('Eliminations', match.eliminations);
+                        rows.set('Win', match.win ? 'Yes' : 'No');
+
+                        const list = document.getElementById('matchDetails');
+                        list.replaceChildren();
+                        rows.forEach(function (value, label) {
+                            const row = document.createElement('div');
+                            row.className = 'detail-row';
+                            const name = document.createElement('span');
+                            name.className = 'detail-label';
+                            name.textContent = label;
+                            const text = document.createElement('span');
+                            text.className = 'detail-value';
+                            text.textContent = value;
+                            row.append(name, text);
+                            list.append(row);
+                        });
+                        document.getElementById('matchTitle').textContent = 'Match ' + (index + 1);
+                    }
+
+                    const chart = new Chart(canvas, {
+                        type: 'line',
+                        data: {
+                            // An array label is shown on separate lines
+                            labels: matchTimes.map((value, index) =>
+                                Array.of('Match ' + (index + 1), formatDate(value), formatTime(value))),
+                            datasets: Array.of({
+                                data: points,
+                                borderColor: '#5500b0',
+                                backgroundColor: '#5500b0',
+                                // The clicked match is drawn larger
+                                pointRadius: context => context.dataIndex === selected ? 9 : 5,
+                                pointHoverRadius: context => context.dataIndex === selected ? 9 : 7,
+                                pointHitRadius: 8,
+                                clip: false
+                            })
                         },
-                        plugins: {
-                            legend: {display: false},
-                            tooltip: {
-                                callbacks: {
-                                    label: function (item) {
-                                        const rank = ranks[Math.min(Math.floor(item.raw / 100), ranks.length - 1)];
-                                        const progress = item.raw - ranks.indexOf(rank) * 100;
-                                        return rank.name + ' (' + progress.toFixed(1) + '%)';
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            onClick: function (event, elements, chart) {
+                                if (elements.length) {
+                                    selected = elements[0].index;
+                                    showMatch(selected);
+                                    chart.update();
+                                }
+                            },
+                            onHover: function (event, elements) {
+                                event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+                            },
+                            layout: {padding: {top: 14, right: 14}},
+                            scales: {
+                                y: {
+                                    min: lowest * 100,
+                                    max: highest * 100,
+                                    ticks: {
+                                        stepSize: 100,
+                                        autoSkip: false,
+                                        color: '#000',
+                                        callback: value => ranks[value / 100] ? ranks[value / 100].name : ''
+                                    },
+                                    // Make room for the icons
+                                    afterFit: axis => { axis.width += 34; }
+                                },
+                                x: {
+                                    offset: true,
+                                    ticks: {color: '#000', maxRotation: 0, autoSkipPadding: 12}
+                                }
+                            },
+                            plugins: {
+                                legend: {display: false},
+                                tooltip: {
+                                    callbacks: {
+                                        label: function (item) {
+                                            const rank = ranks[Math.min(Math.floor(item.raw / 100), ranks.length - 1)];
+                                            const progress = item.raw - ranks.indexOf(rank) * 100;
+                                            return rank.name + ' (' + progress.toFixed(1) + '%)';
+                                        }
                                     }
                                 }
                             }
-                        }
-                    },
-                    plugins: Array.of(rankIcons)
-                });
+                        },
+                        plugins: Array.of(rankIcons)
+                    });
 
-                icons.forEach(image => image.addEventListener('load', () => chart.draw()));
-            })();
-        </script>
+                    icons.forEach(image => image.addEventListener('load', () => chart.draw()));
+                })();
+            </script>
+        </div>
+
+        <div class="match-details">
+            <h3 id="matchTitle" class="match-details-title">Match Details</h3>
+            <div id="matchDetails" aria-live="polite">
+                <p class="match-placeholder">Click a match on the graph to view details.</p>
+            </div>
+        </div>
     </div>
 </div>
 

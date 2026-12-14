@@ -22,6 +22,7 @@ public class ReportBO {
 
         ArrayList<String> chartLabels = new ArrayList<>();
         ArrayList<Double> chartScores = new ArrayList<>();
+        ArrayList<MatchEntry> chartMatches = new ArrayList<>();
 
         // Chronological order so "first" and "last" in the range are correct
         theList.sort(Comparator.comparing(MatchEntry::getMatchDate)
@@ -61,6 +62,7 @@ public class ReportBO {
                 totalPlacement += match.getPlacement();
                 matchesPlayed += 1;
                 chartLabels.add(match.getMatchDate() + " " + match.getMatchTime());
+                chartMatches.add(match);
                 chartScores.add(getAbsoluteRankScore(match.getCurrentRank(), match.getRankProgress()));
                 if (match.getWin()) {
                     totalWins += 1;
@@ -112,6 +114,7 @@ public class ReportBO {
 
         reportInput.setChartLabels(chartLabels);
         reportInput.setChartScores(chartScores);
+        reportInput.setChartMatches(chartMatches);
     }
 
     /**
