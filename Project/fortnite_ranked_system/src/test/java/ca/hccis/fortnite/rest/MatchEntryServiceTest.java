@@ -17,6 +17,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+/**
+ * Unit tests for the match REST service. The repository is mocked so no
+ * database or Spring context is needed.
+ *
+ * @author BP
+ * @since 20261213
+ */
 @ExtendWith(MockitoExtension.class)
 class MatchEntryServiceTest {
 
@@ -27,12 +34,12 @@ class MatchEntryServiceTest {
         MatchEntry m = new MatchEntry();
         m.setMatchId(id);
         m.setPlayerName(player);
-        m.setCurrentRank("Gold 2");
+        m.setCurrentRank("Gold II");
         m.setRankProgress(45.5);
         m.setEliminations(6);
         m.setPlacement(1);
         m.setWin(true);
-        m.setMatchDate("2026-12-13");
+        m.setMatchDate("2026-12-12");
         m.setMatchTime("15:10:56");
         return m;
     }
@@ -61,6 +68,16 @@ class MatchEntryServiceTest {
     }
 
     @Test
+    void getById_returnsNotFoundWhenMissing() {
+        when(repo.findById(99)).thenReturn(Optional.empty());
+        MatchEntryService service = new MatchEntryService(repo);
+
+        ResponseEntity<MatchEntry> response = service.getById(99);
+
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+    }
+
+    @Test
     void create_resetsZeroIdToNullSoDatabaseGeneratesIt() {
         when(repo.save(any(MatchEntry.class))).thenAnswer(inv -> inv.getArgument(0));
         MatchEntryService service = new MatchEntryService(repo);
@@ -73,13 +90,52 @@ class MatchEntryServiceTest {
     }
 
     @Test
-    void delete_returnsNoContentWhenMatchNotFound() {
+    void create_returnsCreatedWithLocationOfNewMatch() {
+        when(repo.save(any(MatchEntry.class))).thenAnswer(inv -> {
+            MatchEntry saved = inv.getArgument(0);
+            saved.setMatchId(7);
+            return saved;
+        });
+        MatchEntryService service = new MatchEntryService(repo);
+
+        ResponseEntity<MatchEntry> response = service.create(buildMatch(null, "Ben"));
+
+        assertEquals(HttpStatus.CREATED, response.getStatusCode());
+        assertEquals(Integer.valueOf(7), response.getBody().getMatchId());
+        assertEquals("/api/MatchEntryService/v1/matchEntries/7", response.getHeaders().getLocation().toString());
+    }
+
+    @Test
+    void update_returnsNotFoundWhenMissing() {
+        when(repo.existsById(99)).thenReturn(false);
+        MatchEntryService service = new MatchEntryService(repo);
+
+        ResponseEntity<MatchEntry> response = service.update(99, buildMatch(null, "Ben"));
+
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+        verify(repo, never()).save(any());
+    }
+
+    @Test
+    void delete_returnsNoContentWhenDeleted() {
+        MatchEntry existing = buildMatch(5, "Player1");
+        when(repo.findById(5)).thenReturn(Optional.of(existing));
+        MatchEntryService service = new MatchEntryService(repo);
+
+        ResponseEntity<Void> response = service.delete(5);
+
+        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
+        verify(repo).delete(existing);
+    }
+
+    @Test
+    void delete_returnsNotFoundWhenMatchNotFound() {
         when(repo.findById(99)).thenReturn(Optional.empty());
         MatchEntryService service = new MatchEntryService(repo);
 
         ResponseEntity<Void> response = service.delete(99);
 
-        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
         verify(repo, never()).delete(any());
     }
 }
