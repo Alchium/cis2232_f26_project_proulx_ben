@@ -18,9 +18,6 @@ CREATE TABLE MatchEntry (
                             PRIMARY KEY (matchId)
 );
 
-INSERT INTO MatchEntry
-(playerName, currentRank, rankProgress, eliminations, placement, win, matchDate, matchTime)
-
 # Initial sample data: 50 matches, oldest first
 INSERT INTO MatchEntry
 (playerName, currentRank, rankProgress, eliminations, placement, win, matchDate, matchTime)
