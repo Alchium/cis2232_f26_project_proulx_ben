@@ -192,7 +192,8 @@ h2.title {
 .team-card,
 .form-panel,
 .confirm-panel,
-.list-panel {
+.list-panel,
+.match-details {
     background: var(--panel-grey);
     border-radius: 12px;
 }
@@ -231,9 +232,11 @@ h2.title {
 /* ---------- List edit ---------- */
 .container .table-responsive { overflow-x: auto; }
 .edit-table { min-width: 900px; table-layout: fixed; }
-.edit-table input {
+.edit-table input,
+.edit-table select {
     width: 100%;
     box-sizing: border-box;
+    height: 30px;
     padding: 4px 8px;
     border: 1px solid #bbb;
     border-radius: 4px;
@@ -262,6 +265,13 @@ h2.title {
     box-sizing: border-box;
 }
 .chart-inner { position: relative; height: 300px; }
+
+/* Chart with the clicked match beside it */
+.report-chart-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-bottom: 28px; }
+.report-chart-row .chart-panel { flex: 1 1 500px; max-width: 800px; min-width: 0; margin: 0; }
+.match-details { flex: 0 0 300px; max-width: 100%; min-height: 400px; padding: 20px; display: flex; flex-direction: column; }
+.match-details-title { font-size: 1.25rem; font-weight: 700; color: var(--main-color-dark); margin-bottom: 12px; }
+.match-placeholder { margin-top: 110px; }
 
 /* ---------- Shop ---------- */
 .shop-section { padding: 20px 24px 24px; margin-bottom: 28px; }

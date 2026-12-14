@@ -5,9 +5,7 @@ import ca.hccis.fortnite.entity.ReportInput;
 import ca.hccis.fortnite.jpa.entity.MatchEntry;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
-import java.util.List;
 
 /**
  * Class to hold business logic needed for the report.
@@ -24,9 +22,11 @@ public class ReportBO {
 
         ArrayList<String> chartLabels = new ArrayList<>();
         ArrayList<Double> chartScores = new ArrayList<>();
+        ArrayList<MatchEntry> chartMatches = new ArrayList<>();
 
         // Chronological order so "first" and "last" in the range are correct
-        theList.sort(Comparator.comparing(MatchEntry::getMatchDate));
+        theList.sort(Comparator.comparing(MatchEntry::getMatchDate)
+                .thenComparing(MatchEntry::getMatchTime));
 
         ArrayList<PlayerStats> playerStatsList = new ArrayList<>();
         PlayerStats playerStats = new PlayerStats();
@@ -61,7 +61,8 @@ public class ReportBO {
                 totalEliminations += match.getEliminations();
                 totalPlacement += match.getPlacement();
                 matchesPlayed += 1;
-                chartLabels.add(match.getMatchDate().toString());
+                chartLabels.add(match.getMatchDate() + " " + match.getMatchTime());
+                chartMatches.add(match);
                 chartScores.add(getAbsoluteRankScore(match.getCurrentRank(), match.getRankProgress()));
                 if (match.getWin()) {
                     totalWins += 1;
@@ -72,7 +73,7 @@ public class ReportBO {
                 }
                 lastInRange = match;
             }
-            
+
 
         }
 
@@ -113,34 +114,15 @@ public class ReportBO {
 
         reportInput.setChartLabels(chartLabels);
         reportInput.setChartScores(chartScores);
+        reportInput.setChartMatches(chartMatches);
     }
-
-    // Ranks ordered lowest to highest. Position in this list = rank index.
-    private static final List<String> RANK_ORDER = Arrays.asList(
-            "bronze i", "bronze ii", "bronze iii",
-            "silver i", "silver ii", "silver iii",
-            "gold i", "gold ii", "gold iii",
-            "platinum i", "platinum ii", "platinum iii",
-            "diamond i", "diamond ii", "diamond iii",
-            "elite", "champion", "unreal"
-    );
 
     /**
      * Converts a rank name and progress % into a single comparable score.
      * Returns -1 if the rank name isn't recognized.
      */
     private static double getAbsoluteRankScore(String rankName, double rankProgress) {
-        if (rankName == null) {
-            return -1;
-        }
-        // Normalize "Gold 2" / "gold  II" style input to "gold ii"
-        String normalized = rankName.trim().toLowerCase()
-                .replaceAll("\\s+", " ")
-                .replaceAll(" 1$", " i")
-                .replaceAll(" 2$", " ii")
-                .replaceAll(" 3$", " iii");
-
-        int index = RANK_ORDER.indexOf(normalized);
+        int index = rankName == null ? -1 : MatchEntry.RANKS.indexOf(MatchEntry.normalizeRank(rankName));
         if (index < 0) {
             return -1;
         }

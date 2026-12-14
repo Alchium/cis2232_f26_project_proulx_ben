@@ -20,6 +20,9 @@
             <form action="#" th:action="@{/matchentry/list/edit/submit}" th:object="${form}"
                   method="post">
                 <fieldset>
+                    <p class="error" th:if="${#fields.hasErrors('*')}">
+                        Nothing was saved. Please fix the errors shown in the table.
+                    </p>
                     <input type="submit" id="submitButton" th:value="Save">
                     <input type="reset" id="resetButton" name="reset" th:value="Reset"/>
                     <table class="table table-striped table-hover align-middle edit-table">
@@ -38,17 +41,48 @@
                         </thead>
 
                         <tbody>
-                        
+
                         <tr th:each="current,itemStat : ${form.matchEntries}">
                             <td><input th:field="*{matchEntries[__${itemStat.index}__].matchId}"/></td>
-                            <td><input th:field="*{matchEntries[__${itemStat.index}__].playerName}"></td>
-                            <td><input th:field="*{matchEntries[__${itemStat.index}__].currentRank}"></td>
-                            <td><input th:field="*{matchEntries[__${itemStat.index}__].rankProgress}"></td>
-                            <td><input th:field="*{matchEntries[__${itemStat.index}__].eliminations}"></td>
-                            <td><input th:field="*{matchEntries[__${itemStat.index}__].placement}"></td>
-                            <td><input th:field="*{matchEntries[__${itemStat.index}__].win}"></td>
-                            <td><input th:field="*{matchEntries[__${itemStat.index}__].matchDate}"></td>
-                            <td><input th:field="*{matchEntries[__${itemStat.index}__].matchTime}"></td>
+                            <td>
+                                <input th:field="*{matchEntries[__${itemStat.index}__].playerName}">
+                                <small class="cd" th:if="${#fields.hasErrors('matchEntries[__${itemStat.index}__].playerName')}" th:errors="*{matchEntries[__${itemStat.index}__].playerName}"></small>
+                            </td>
+                            <td>
+                                <select th:field="*{matchEntries[__${itemStat.index}__].currentRank}">
+                                    <option value="">-- Select --</option>
+                                    <option th:each="rank : ${ranks}" th:value="${rank}" th:text="${rank}"></option>
+                                </select>
+                                <small class="cd" th:if="${#fields.hasErrors('matchEntries[__${itemStat.index}__].currentRank')}" th:errors="*{matchEntries[__${itemStat.index}__].currentRank}"></small>
+                            </td>
+                            <td>
+                                <input th:field="*{matchEntries[__${itemStat.index}__].rankProgress}">
+                                <small class="cd" th:if="${#fields.hasErrors('matchEntries[__${itemStat.index}__].rankProgress')}" th:errors="*{matchEntries[__${itemStat.index}__].rankProgress}"></small>
+                            </td>
+                            <td>
+                                <input th:field="*{matchEntries[__${itemStat.index}__].eliminations}">
+                                <small class="cd" th:if="${#fields.hasErrors('matchEntries[__${itemStat.index}__].eliminations')}" th:errors="*{matchEntries[__${itemStat.index}__].eliminations}"></small>
+                            </td>
+                            <td>
+                                <input th:field="*{matchEntries[__${itemStat.index}__].placement}">
+                                <small class="cd" th:if="${#fields.hasErrors('matchEntries[__${itemStat.index}__].placement')}" th:errors="*{matchEntries[__${itemStat.index}__].placement}"></small>
+                            </td>
+                            <td>
+                                <select th:field="*{matchEntries[__${itemStat.index}__].win}">
+                                    <option value="">-- Select --</option>
+                                    <option value="true">True</option>
+                                    <option value="false">False</option>
+                                </select>
+                                <small class="cd" th:if="${#fields.hasErrors('matchEntries[__${itemStat.index}__].win')}" th:errors="*{matchEntries[__${itemStat.index}__].win}"></small>
+                            </td>
+                            <td>
+                                <input th:field="*{matchEntries[__${itemStat.index}__].matchDate}">
+                                <small class="cd" th:if="${#fields.hasErrors('matchEntries[__${itemStat.index}__].matchDate')}" th:errors="*{matchEntries[__${itemStat.index}__].matchDate}"></small>
+                            </td>
+                            <td>
+                                <input th:field="*{matchEntries[__${itemStat.index}__].matchTime}">
+                                <small class="cd" th:if="${#fields.hasErrors('matchEntries[__${itemStat.index}__].matchTime')}" th:errors="*{matchEntries[__${itemStat.index}__].matchTime}"></small>
+                            </td>
                         </tr>
 
                         <!-- Message when no data -->

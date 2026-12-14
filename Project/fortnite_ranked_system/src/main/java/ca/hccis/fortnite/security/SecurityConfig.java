@@ -2,6 +2,7 @@ package ca.hccis.fortnite.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -30,6 +31,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> {
                     // 1. SECURE: Lock down your APIs
                     auth.requestMatchers("/apisecure/**").authenticated();
+                    // Get all needs a token, so a request without one receives 401
+                    auth.requestMatchers(HttpMethod.GET, "/api/MatchEntryService/v1/matchEntries").authenticated();
                     // 2. PUBLIC: Allow your home page and everything else
                     auth.anyRequest().permitAll();
                 })
