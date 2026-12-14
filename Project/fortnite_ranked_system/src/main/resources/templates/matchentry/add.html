@@ -46,7 +46,7 @@
 
         <div class="form-row">
             <label for="eliminations">Eliminations:</label>
-            <input type="text" th:field="${matchEntry.eliminations}" placeholder="0 to 100"/>
+            <input type="text" th:field="${matchEntry.eliminations}" placeholder="0 to 99"/>
             <p class="cd field-error" th:if="${#fields.hasErrors('${matchEntry.eliminations}')}" th:errors="${matchEntry.eliminations}"></p>
         </div>
 
@@ -68,7 +68,8 @@
 
         <div class="form-row">
             <label for="matchDate">Match Date:</label>
-            <input type="date" th:field="${matchEntry.matchDate}" placeholder="YYYY-MM-DD"/>
+            <input type="date" th:field="${matchEntry.matchDate}" placeholder="YYYY-MM-DD" min="2023-05-01"
+                   th:attr="max=${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}"/>
             <p class="cd field-error" th:if="${#fields.hasErrors('${matchEntry.matchDate}')}" th:errors="${matchEntry.matchDate}"></p>
         </div>
 

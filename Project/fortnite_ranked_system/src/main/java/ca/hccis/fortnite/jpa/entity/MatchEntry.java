@@ -1,5 +1,6 @@
 package ca.hccis.fortnite.jpa.entity;
 
+import ca.hccis.fortnite.validation.ValidMatch;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
@@ -10,6 +11,7 @@ import java.util.List;
  * @author BP
  * @since 20261213
  */
+@ValidMatch
 @Entity
 @Table(name = "MatchEntry")
 public class MatchEntry {
@@ -37,6 +39,7 @@ public class MatchEntry {
 
     @NotNull(message = "Player Name is required")
     @NotBlank(message = "Player Name is required")
+    @Size(max = 100, message = "Player Name cannot exceed 100 characters")
     @Column(name = "playerName", nullable = false, length = 100)
     private String playerName;
 
@@ -57,7 +60,7 @@ public class MatchEntry {
 
     @NotNull(message = "Eliminations is required")
     @Min(value = 0, message = "Eliminations must be at least 0")
-    @Max(value = 100, message = "Eliminations cannot exceed 100")
+    @Max(value = 99, message = "Eliminations cannot exceed 99")
     @Column(name = "eliminations")
     private Integer eliminations;
 
@@ -80,7 +83,7 @@ public class MatchEntry {
     @Size(max = 20)
     @NotNull(message = "Time is required")
     @Column(name = "matchTime", nullable = false, length = 20)
-    @Pattern(regexp = "\\d{2}:\\d{2}:\\d{2}", message = "Time must be HH:MM:SS")
+    @Pattern(regexp = "([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d", message = "Time must be HH:MM:SS, from 00:00:00 to 23:59:59")
     private String matchTime;
 
     public Integer getMatchId() {
@@ -96,7 +99,7 @@ public class MatchEntry {
     }
 
     public void setPlayerName(String playerName) {
-        this.playerName = playerName;
+        this.playerName = playerName == null ? null : playerName.trim();
     }
 
     public String getCurrentRank() {
