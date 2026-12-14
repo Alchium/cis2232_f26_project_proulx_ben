@@ -2,11 +2,13 @@ package ca.hccis.fortnite.entity;
 
 import ca.hccis.fortnite.jpa.entity.MatchEntry;
 
+import jakarta.validation.Valid;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class MatchEntryDto {
-    private List<MatchEntry> matchEntries;
+    private List<@Valid MatchEntry> matchEntries;
 
     // default and parameterized constructor
 

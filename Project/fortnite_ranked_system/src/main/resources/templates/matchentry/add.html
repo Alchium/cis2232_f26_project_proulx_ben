@@ -31,7 +31,10 @@
 
         <div class="form-row">
             <label for="currentRank">Current Rank:</label>
-            <input type="text" th:field="${matchEntry.currentRank}" placeholder="e.g. Gold II"/>
+            <select th:field="${matchEntry.currentRank}">
+                <option value="">-- Select --</option>
+                <option th:each="rank : ${ranks}" th:value="${rank}" th:text="${rank}"></option>
+            </select>
             <p class="cd field-error" th:if="${#fields.hasErrors('${matchEntry.currentRank}')}" th:errors="${matchEntry.currentRank}"></p>
         </div>
 

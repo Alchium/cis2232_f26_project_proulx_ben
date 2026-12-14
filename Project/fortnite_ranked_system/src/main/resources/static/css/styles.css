@@ -231,9 +231,11 @@ h2.title {
 /* ---------- List edit ---------- */
 .container .table-responsive { overflow-x: auto; }
 .edit-table { min-width: 900px; table-layout: fixed; }
-.edit-table input {
+.edit-table input,
+.edit-table select {
     width: 100%;
     box-sizing: border-box;
+    height: 30px;
     padding: 4px 8px;
     border: 1px solid #bbb;
     border-radius: 4px;

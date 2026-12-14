@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -44,6 +45,12 @@ public class MatchEntryController {
     @Autowired
     private MessageSource messageSource;
     private static final Logger logger = LoggerFactory.getLogger(MatchEntryController.class);
+
+    //Options for the rank dropdowns
+    @ModelAttribute("ranks")
+    public List<String> ranks() {
+        return MatchEntry.RANKS;
+    }
 
     @RequestMapping("")
     public String home(Model model) {
@@ -149,7 +156,12 @@ public class MatchEntryController {
     }
 
     @RequestMapping("/list/edit/submit")
-    public String listEditSubmit(@ModelAttribute MatchEntryDto form, Model model) {
+    public String listEditSubmit(@Valid @ModelAttribute("form") MatchEntryDto form, BindingResult bindingResult, Model model) {
+
+        //Show the errors and save nothing if any row is invalid
+        if (bindingResult.hasErrors()) {
+            return "matchentry/listedit";
+        }
 
         _smr.saveAll(form.getMatchEntries());
 
